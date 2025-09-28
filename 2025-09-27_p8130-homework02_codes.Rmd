@@ -1,0 +1,132 @@
+---
+title: "2025-09-27_p8130-homework02_codes"
+author: "Chris"
+date: "2025-09-27"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+    number_sections: true
+---
+
+
+# Problem One
+
+## Question b
+
+```{r}
+prob_at_least_18 = 1 - pbinom(17, size = 30, prob = 0.68)
+prob_at_least_18
+```
+The probability of at least 18 adults having at least one flu shot is `r prob_at_least_18`.
+
+## Question c
+
+```{r}
+library(tibble)
+df_norm_approx <-
+  tibble(
+    n = 30,
+    p = 0.68,
+    mu_approx = n * p,
+    var_approx = n* p* (1 - p)
+  ) 
+  prob_norm_approx <- pnorm(17, mean = df_norm_approx$mu_approx, 
+        sd = sqrt(df_norm_approx$var_approx), lower.tail = FALSE)
+
+  
+```
+The probability using normal approximation is `r prob_norm_approx`.
+
+
+# Problem Two
+
+## Question b
+
+```{r}
+prob_fewer_than_3_poi <-
+  ppois(2, lambda = 15)
+
+prob_fewer_than_3_poi
+```
+The probability of having fewer than 3 new influenza cases is `r prob_fewer_than_3_poi`.
+
+## Question c
+
+```{r}
+prob_more_than_20_poi <-
+  ppois(20, lambda = 15, lower.tail = FALSE)
+
+prob_more_than_20_poi
+```
+The probability of recording more than 20 new cases is `r prob_more_than_20_poi`.
+
+## Question d
+
+```{r}
+df_norm_app_poi <-
+  tibble(
+    mu_norm_app_poi = 15,
+    var_norm_app_poi = 15
+  )
+
+pnorm(15.5, 15, sqrt(15)) - pnorm(14.5, 15, sqrt(15)) # exact 15 new cases
+pnorm(2.5, 15, sqrt(15)) # fewer than 3 cases
+pnorm(20.5, 15, sqrt(15), lower.tail = FALSE) # more than 20 cases
+```
+
+
+# Problem Three
+
+## Question c
+
+```{r}
+n <-40
+mu_sample_dis <- 128
+sd_sample_dis <- 10.2 / sqrt(n)
+
+quant_90th <-
+  qnorm(0.9, mean = mu_sample_dis, sd = sd_sample_dis)
+
+quant_90th
+```
+The 90th percentile is `r quant_90th`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
