@@ -32,7 +32,7 @@ df_norm_approx <-
     mu_approx = n * p,
     var_approx = n* p* (1 - p)
   ) 
-  prob_norm_approx <- pnorm(17, mean = df_norm_approx$mu_approx, 
+prob_norm_approx <- pnorm(17.5, mean = df_norm_approx$mu_approx, 
         sd = sqrt(df_norm_approx$var_approx), lower.tail = FALSE)
 
   
